@@ -179,6 +179,36 @@
   .badge-soft{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
     color:var(--green-d);background:var(--mint);border:1px solid var(--mint2);border-radius:20px;padding:3px 10px;margin:0 16px 14px;}
 
+  /* ===== Documentos & Ingressos ===== */
+  .docs-sec{background:#fff;border-top:1px solid var(--mint2);}
+  .docs-inner{max-width:760px;margin:0 auto;padding:34px 18px 30px;}
+  .docs-h2{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:23px;margin:9px 0 8px;color:var(--green-dd);}
+  .docs-p{font-size:14px;line-height:1.6;color:#33473D;margin:0 0 18px;}
+  .docs-grid{display:grid;grid-template-columns:1fr;gap:11px;}
+  @media(min-width:560px){ .docs-grid{grid-template-columns:1fr 1fr;} }
+  .doc{display:flex;align-items:center;gap:13px;text-decoration:none;background:var(--mint);
+    border:1px solid var(--mint2);border-radius:14px;padding:14px 15px;transition:.15s;}
+  .doc:hover{border-color:var(--green);background:#dff3ec;transform:translateY(-1px);}
+  .doc .di{flex-shrink:0;width:42px;height:42px;border-radius:11px;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:20px;}
+  .doc .dt{flex:1;min-width:0;}
+  .doc .dt b{display:block;font-size:14px;color:var(--ink);font-weight:700;line-height:1.2;}
+  .doc .dt span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .doc .darr{flex-shrink:0;color:var(--green-d);font-size:15px;font-weight:800;}
+  .doc.soon{opacity:.55;pointer-events:none;}
+  .doc.soon .di{background:var(--muted);}
+  .docs-fine{font-size:11.5px;color:var(--muted);margin:18px 0 0;line-height:1.5;}
+
+  /* horário de funcionamento do parque */
+  .hours{display:flex;align-items:center;gap:10px;margin:0 16px 12px;background:var(--green-dd);color:#fff;
+    border-radius:12px;padding:11px 14px;}
+  .hours .hi{font-size:17px;flex-shrink:0;}
+  .hours .ht{font-size:12px;font-weight:600;color:#BEEBDA;letter-spacing:.3px;flex:1;}
+  .hours .hv{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;color:#fff;letter-spacing:.3px;}
+  .hours.tbc{background:var(--mint);color:var(--green-dd);border:1px solid var(--mint2);}
+  .hours.tbc .ht{color:var(--muted);}
+  .hours.tbc .hv{color:var(--green-d);font-size:13.5px;font-style:italic;}
+
   /* navegação — Google Maps / Waze */
   .nav-row{display:flex;flex-wrap:wrap;gap:9px;margin:0 16px 14px;}
   .nav-row .nlab{flex-basis:100%;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:1px;}
@@ -300,6 +330,17 @@
   <div class="tl" id="timeline"><!-- cards via JS --></div>
 </section>
 
+<!-- ===================== DOCUMENTOS & INGRESSOS ===================== -->
+<section class="docs-sec" id="docs-sec" style="display:none;">
+  <div class="docs-inner">
+    <span class="cred-tag">Tudo à mão</span>
+    <h2 class="docs-h2">Documentos &amp; Ingressos</h2>
+    <p class="docs-p">Baixe aqui os ingressos e vouchers da viagem — deixe salvos no celular antes de embarcar.</p>
+    <div class="docs-grid" id="docs-grid"><!-- via JS --></div>
+    <p class="docs-fine">🔒 Guarde estes arquivos apenas com você — eles contêm dados pessoais e códigos dos seus ingressos.</p>
+  </div>
+</section>
+
 <!-- ===================== RODAPÉ ===================== -->
 <footer>
   <div class="foot-inner">
@@ -335,7 +376,15 @@
 const CONFIG = {
   familia: "Família Torezani",                      // nome exibido no hero
   destino: "Orlando · Flórida — Estados Unidos",
-  periodo: { ini: "01", fim: "11 de agosto de 2026" }
+  periodo: { ini: "01", fim: "11 de agosto de 2026" },
+  // Documentos p/ download — preencha "arquivo" com o caminho quando tiver o PDF
+  // (ex.: "ingressos/universal-all-parks.pdf"). arquivo vazio => aparece como "Em breve".
+  docs: [
+    {icon:"🎢", label:"Ingresso Universal — All Parks", sub:"Epic Universe + Studios + Islands · 4 adultos", arquivo:""},
+    {icon:"🏰", label:"Ingresso Disney — Hollywood Studios", sub:"05/08 · 1 dia · 4 adultos", arquivo:""},
+    {icon:"🐬", label:"Combo SeaWorld + Busch Gardens", sub:"2 parques · 4 adultos", arquivo:""},
+    {icon:"✈️", label:"Passagens aéreas — Avianca", sub:"Ida e volta · via Bogotá", arquivo:""}
+  ]
 };
 
 /* =====================================================================
@@ -358,49 +407,49 @@ const ROTEIRO = [
   {
     data:"02/08", dia:"02", mes:"Ago", semana:"Dom", tipo:"parque",
     titulo:"Islands of Adventure", parque:"Universal's Islands of Adventure",
-    crowd:6, nav:"Universal Islands of Adventure, Orlando, FL", slug:"islands-of-adventure",
+    crowd:6, horario:"9h–21h", nav:"Universal Islands of Adventure, Orlando, FL", slug:"islands-of-adventure",
     justificativa:"Abertura da temporada de parques pela <b>Islands of Adventure</b>, marcada como <b>parque recomendado</b> nesta data. Como não há early entry (hotel fora do complexo), a estratégia é chegar <b>antes da abertura</b> e ir direto a <b>Hagrid's</b> e ao <b>VelociCoaster</b>, que formam as maiores filas."
   },
   {
     data:"03/08", dia:"03", mes:"Ago", semana:"Seg", tipo:"parque",
     titulo:"Epic Universe", parque:"Universal Epic Universe",
-    crowd:6, destaque:"Parque novo", nav:"Universal Epic Universe, Orlando, FL", slug:"epic-universe",
+    crowd:6, horario:"10h–21h", destaque:"Parque novo", nav:"Universal Epic Universe, Orlando, FL", slug:"epic-universe",
     justificativa:"O parque mais novo de Orlando, que a família fez questão de conhecer logo. É um dia de <b>movimento mais alto</b> para o Epic no calendário — por isso a estratégia é chegar <b>antes da abertura</b> e priorizar Super Nintendo World e as atrações mais concorridas primeiro. Há uma <b>2ª visita no dia 08</b> (dia mais tranquilo) para ver o resto com calma."
   },
   {
     data:"04/08", dia:"04", mes:"Ago", semana:"Ter", tipo:"parque",
     titulo:"Universal Studios Florida", parque:"Universal Studios Florida",
-    crowd:6, nav:"Universal Studios Florida, Orlando, FL", slug:"universal-studios",
+    crowd:6, horario:"10h–21h", nav:"Universal Studios Florida, Orlando, FL", slug:"universal-studios",
     justificativa:"<b>Universal Studios recomendada</b> nesta data no calendário. Comece pela <b>Diagon Alley</b> (Harry Potter) e pelas atrações de maior fila logo na abertura; dá para emendar no <b>Hogwarts Express</b> rumo à Islands se quiserem."
   },
   {
     data:"05/08", dia:"05", mes:"Ago", semana:"Qua", tipo:"parque",
     titulo:"Hollywood Studios", parque:"Disney's Hollywood Studios",
-    crowd:6, destaque:"Data fixa", nav:"Disney's Hollywood Studios, Orlando, FL", slug:"hollywood-studios",
+    crowd:6, horario:"9h–21h", destaque:"Data fixa", nav:"Disney's Hollywood Studios, Orlando, FL", slug:"hollywood-studios",
     justificativa:"Único dia com <b>data fixa</b> (ingresso Disney de 1 dia). Chegue antes da abertura e vá direto a <b>Rise of the Resistance</b> e <b>Slinky Dog Dash</b> — as duas maiores filas do parque."
   },
   {
     data:"06/08", dia:"06", mes:"Ago", semana:"Qui", tipo:"parque",
     titulo:"Busch Gardens — Tampa", parque:"Busch Gardens Tampa Bay",
-    crowd:null, destaque:"Bate-volta · ~1h20", nav:"Busch Gardens Tampa Bay, 10165 McKinley Dr, Tampa, FL 33612", slug:"busch-gardens",
+    crowd:null, horario:"a confirmar (o parque divulga mais perto da data)", destaque:"Bate-volta · ~1h20", nav:"Busch Gardens Tampa Bay, 10165 McKinley Dr, Tampa, FL 33612", slug:"busch-gardens",
     justificativa:"Bate-volta a <b>Tampa</b> (~1h20). Escolhemos este dia porque, em Orlando, o Epic e a Universal Studios estavam com <b>movimento mais alto</b> — então é o momento ideal para sair da cidade. Chegue na abertura para pegar o <b>Iron Gwazi</b> e o <b>SheiKra</b> com fila curta, e reserve tempo para o safari do Serengeti."
   },
   {
     data:"07/08", dia:"07", mes:"Ago", semana:"Sex", tipo:"parque",
     titulo:"SeaWorld", parque:"SeaWorld Orlando",
-    crowd:6, nav:"SeaWorld Orlando, 7007 Sea World Dr, Orlando, FL 32821", slug:"seaworld",
+    crowd:6, horario:"a confirmar (o parque divulga mais perto da data)", nav:"SeaWorld Orlando, 7007 Sea World Dr, Orlando, FL 32821", slug:"seaworld",
     justificativa:"Dia mais leve para respirar entre os parques intensos. O SeaWorld combina <b>montanhas-russas</b> (Mako, Kraken, Manta) com shows e experiências com a vida marinha — bom para equilibrar a semana."
   },
   {
     data:"08/08", dia:"08", mes:"Ago", semana:"Sáb", tipo:"parque",
     titulo:"Epic Universe — 2ª visita", parque:"Universal Epic Universe",
-    crowd:6, nav:"Universal Epic Universe, Orlando, FL", slug:"epic-universe",
+    crowd:6, horario:"10h–21h", nav:"Universal Epic Universe, Orlando, FL", slug:"epic-universe",
     justificativa:"Segunda passada pelo Epic Universe, agora num <b>dia neutro</b> no calendário — sem o alerta de movimento do dia 03. Ideal para explorar com calma o que faltou (How to Train Your Dragon, Dark Universe) e repetir os favoritos."
   },
   {
     data:"09/08", dia:"09", mes:"Ago", semana:"Dom", tipo:"parque",
     titulo:"Islands of Adventure — 2ª visita", parque:"Universal's Islands of Adventure",
-    crowd:5, nav:"Universal Islands of Adventure, Orlando, FL", slug:"islands-of-adventure",
+    crowd:5, horario:"9h–21h", nav:"Universal Islands of Adventure, Orlando, FL", slug:"islands-of-adventure",
     justificativa:"Volta à <b>Islands of Adventure</b> — de novo marcada como <b>parque recomendado</b> e com a lotação já mais baixa da semana (5/10). Ótimo dia para repetir Hagrid's e o VelociCoaster com filas menores."
   },
   {
@@ -444,6 +493,21 @@ function wazeURL(q){ return "https://www.waze.com/ul?q=" + encodeURIComponent(q)
 const SVG_PIN  = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>';
 const SVG_WAZE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 11.9c.5-1.6.2-3.4-.9-4.9-1.4-1.9-3.7-2.9-6.3-2.9-3.9 0-7.1 2.7-7.1 6.6 0 .5 0 1 .1 1.4-.6.5-1 1.2-1 2 0 1.1.8 2 1.9 2.2.6 1 1.7 1.8 3 2.1a2.4 2.4 0 004.7.1 2.4 2.4 0 004.6-.9c1.4-.7 2.4-2 2.4-3.6 0-.9-.4-1.7-1.3-2.2zM9.5 10.5a1 1 0 110-2 1 1 0 010 2zm5 0a1 1 0 110-2 1 1 0 010 2z"/></svg>';
 
+/* ---------- documentos & ingressos ---------- */
+function renderDocs(){
+  const sec = document.getElementById("docs-sec");
+  const grid = document.getElementById("docs-grid");
+  // exibe só documentos que já têm arquivo — nada de "em breve" para o cliente
+  const ready = (CONFIG.docs || []).filter(d=>d.arquivo);
+  if(!sec || !grid || !ready.length){ if(sec) sec.style.display="none"; return; }
+  sec.style.display = "block";
+  grid.innerHTML = ready.map(d=>
+    `<a class="doc" href="${d.arquivo}" target="_blank" rel="noopener" download>
+      <span class="di">${d.icon||"📄"}</span>
+      <span class="dt"><b>${d.label}</b><span>${d.sub||"Toque para baixar"}</span></span>
+      <span class="darr">↓</span></a>`).join("");
+}
+
 /* ---------- render ---------- */
 function render(){
   // hero
@@ -452,10 +516,21 @@ function render(){
   document.getElementById("hero-periodo").innerHTML =
     `<span>📅</span><span>De <b>${CONFIG.periodo.ini}</b> a <b>${CONFIG.periodo.fim}</b></span>`;
 
+  renderDocs();
+
   const tl = document.getElementById("timeline");
   tl.innerHTML = ROTEIRO.map(d=>{
     const isPark = d.tipo==="parque";
     let inner = "";
+
+    // horário de funcionamento do parque no dia
+    if(d.horario){
+      const aConf = /confirmar/i.test(d.horario);
+      inner += `<div class="hours${aConf?" tbc":""}">
+        <span class="hi">🕐</span>
+        <span class="ht">${aConf?"Horário do parque":"Aberto neste dia"}</span>
+        <span class="hv">${d.horario}</span></div>`;
+    }
 
     // selo ajustado
     if(d.ajustado){
