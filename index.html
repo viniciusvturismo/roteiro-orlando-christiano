@@ -199,6 +199,27 @@
   .doc.soon .di{background:var(--muted);}
   .docs-fine{font-size:11.5px;color:var(--muted);margin:18px 0 0;line-height:1.5;}
 
+  /* ===== Dicas do Tio Vinni ===== */
+  .tv-sec{background:linear-gradient(160deg,var(--bg-dark),var(--bg-dark2) 70%,#0A1C14);color:#fff;}
+  .tv-inner{max-width:760px;margin:0 auto;padding:34px 18px 32px;}
+  .tv-head{display:flex;align-items:center;gap:13px;}
+  .tv-av{flex-shrink:0;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-d));
+    display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 14px rgba(29,158,117,.4);}
+  .tv-h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-style:italic;font-size:24px;margin:3px 0 0;color:#fff;}
+  .tv-p{font-size:14.5px;line-height:1.6;color:#C5E8DC;margin:16px 0 18px;}
+  .tv-grid{display:grid;grid-template-columns:1fr;gap:11px;}
+  @media(min-width:560px){ .tv-grid{grid-template-columns:1fr 1fr;} }
+  .tv{display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:14px 15px;}
+  .tv-ic{flex-shrink:0;width:38px;height:38px;border-radius:11px;background:rgba(127,227,191,.16);
+    display:flex;align-items:center;justify-content:center;font-size:19px;}
+  .tv-tx{flex:1;min-width:0;}
+  .tv-tx b{display:block;font-size:14px;font-weight:800;color:#7FE3BF;margin-bottom:3px;line-height:1.2;}
+  .tv-tx p{font-size:12.8px;line-height:1.55;color:#E4F5EE;margin:0;}
+  .tv-tx p b{display:inline;color:#fff;font-weight:700;}
+  .tv-sign{font-family:'Baloo 2',sans-serif;font-weight:700;font-style:italic;font-size:15px;color:#9FE6CC;
+    text-align:right;margin:20px 0 0;}
+
   /* ===== Restaurantes & Dicas ===== */
   .rest-sec{background:var(--mint);border-top:1px solid var(--mint2);}
   .rest-inner{max-width:760px;margin:0 auto;padding:34px 18px 30px;}
@@ -370,6 +391,22 @@
   <div class="tl" id="timeline"><!-- cards via JS --></div>
 </section>
 
+<!-- ===================== DICAS DO TIO VINNI ===================== -->
+<section class="tv-sec" id="tv-sec" style="display:none;">
+  <div class="tv-inner">
+    <div class="tv-head">
+      <div class="tv-av">😎</div>
+      <div class="tv-hx">
+        <span class="cred-tag" style="color:#9FE6CC;">Segredinhos de quem conhece Orlando de cor</span>
+        <h2 class="tv-h2">Dicas do Tio Vinni</h2>
+      </div>
+    </div>
+    <p class="tv-p">Umas dicas rápidas pra viagem de vocês render ainda mais — anota aí! 👇</p>
+    <div class="tv-grid" id="tv-grid"><!-- via JS --></div>
+    <p class="tv-sign">— Tio Vinni, VTurismo 💚</p>
+  </div>
+</section>
+
 <!-- ===================== RESTAURANTES & DICAS ===================== -->
 <section class="rest-sec" id="rest-sec" style="display:none;">
   <div class="rest-inner">
@@ -450,6 +487,16 @@ const CONFIG = {
   // Área de upload do cliente (aéreo + seguro). Cole aqui o link do Google Form (com envio de
   // arquivo) ou da pasta do Drive com permissão de upload. Vazio => a área fica escondida.
   uploadURL: "https://wa.me/552141452310?text=Ol%C3%A1!%20Sou%20da%20Fam%C3%ADlia%20Torezani%20(viagem%20a%20Orlando%2001-11%2F08).%20Vou%20enviar%20o%20comprovante%20do%20seguro%20viagem%20e%20a%20passagem%20a%C3%A9rea.",
+  // Dicas do Tio Vinni
+  dicas: [
+    {icon:"🍴", titulo:"A comida do SeaWorld e Busch já tá paga", texto:"O ingresso de vocês tem <b>All-Day Dining incluso</b> nos dois — dá pra comer nos restaurantes dos parques sem gastar a mais. Aproveitem!"},
+    {icon:"🚂", titulo:"Pulem entre os dois parques da Universal", texto:"O ingresso é <b>Park-to-Park</b>: dá pra pegar o <b>Hogwarts Express</b> da Diagon Alley (Studios) até Hogsmeade (Islands) no mesmo dia. No dia 08 isso é ouro."},
+    {icon:"🎢", titulo:"Fila do Single Rider salva", texto:"Em grupo de 6, quando não fizerem questão de sentar juntos, a fila do <b>Single Rider</b> (VelociCoaster, Rip Ride Rockit…) corta a espera quase pela metade."},
+    {icon:"⏰", titulo:"Cheguem antes de abrir (rope drop)", texto:"Como o hotel é fora do complexo, vocês não têm early entry — então a arma é estar no portão <b>30–40 min antes de abrir</b> e ir direto na atração mais concorrida."},
+    {icon:"⛈️", titulo:"Chuva de fim de tarde é normal", texto:"Em agosto chove quase toda tarde (~14h–16h) e passa rápido. Levem <b>poncho, água e protetor</b> (faz uns 34°C) e deixem as atrações cobertas pra esse horário."},
+    {icon:"⚡", titulo:"Hollywood Studios: mirem Rise e Slinky", texto:"As duas maiores filas são <b>Rise of the Resistance</b> e <b>Slinky Dog</b>. Ou chegam na abertura, ou vale o <b>Lightning Lane</b> (fila paga) só pra essas duas."},
+    {icon:"🛣️", titulo:"Carro com SunPass pra Tampa", texto:"A ida ao Busch Gardens passa por <b>pedágio</b>. Aluguem o carro com o transponder <b>SunPass</b> — evita parar e pagar na mão."}
+  ],
   // Restaurantes & dicas — Maps/Waze gerados a partir de "nav"
   restaurantes: [
     {emoji:"🍽️", tipo:"Comida brasileira", nome:"Camila's Restaurant", desc:"Buffet brasileiro tradicional — rodízio de saladas, pratos quentes, carnes e sobremesas. Mata a saudade de casa.", meta:"5458 International Dr · 11h–23h", nav:"Camila's Restaurant, 5458 International Dr, Orlando, FL 32819"},
@@ -581,6 +628,19 @@ function renderDocs(){
       <span class="darr">↓</span></a>`).join("");
 }
 
+/* ---------- dicas do tio vinni ---------- */
+function renderDicas(){
+  const list = CONFIG.dicas || [];
+  const sec = document.getElementById("tv-sec");
+  const grid = document.getElementById("tv-grid");
+  if(!sec || !grid || !list.length){ if(sec) sec.style.display="none"; return; }
+  sec.style.display = "block";
+  grid.innerHTML = list.map(d=>`<div class="tv">
+    <span class="tv-ic">${d.icon||"💡"}</span>
+    <div class="tv-tx"><b>${d.titulo}</b><p>${d.texto}</p></div>
+  </div>`).join("");
+}
+
 /* ---------- restaurantes & dicas ---------- */
 function renderRestaurantes(){
   const list = CONFIG.restaurantes || [];
@@ -621,6 +681,7 @@ function render(){
     `<span>📅</span><span>De <b>${CONFIG.periodo.ini}</b> a <b>${CONFIG.periodo.fim}</b></span>`;
 
   renderDocs();
+  renderDicas();
   renderRestaurantes();
   renderUpload();
 
