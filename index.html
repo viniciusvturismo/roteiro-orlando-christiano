@@ -199,6 +199,46 @@
   .doc.soon .di{background:var(--muted);}
   .docs-fine{font-size:11.5px;color:var(--muted);margin:18px 0 0;line-height:1.5;}
 
+  /* ===== Restaurantes & Dicas ===== */
+  .rest-sec{background:var(--mint);border-top:1px solid var(--mint2);}
+  .rest-inner{max-width:760px;margin:0 auto;padding:34px 18px 30px;}
+  .rest-h2{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:23px;margin:9px 0 8px;color:var(--green-dd);}
+  .rest-p{font-size:14px;line-height:1.6;color:#33473D;margin:0 0 18px;}
+  .rest-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(min-width:560px){ .rest-grid{grid-template-columns:1fr 1fr;} }
+  .rest{background:#fff;border:1px solid var(--mint2);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(13,34,24,.07);}
+  .rest-top{display:flex;align-items:flex-start;gap:12px;padding:15px 16px 12px;}
+  .rest-emoji{flex-shrink:0;width:44px;height:44px;border-radius:12px;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .rest-hd{flex:1;min-width:0;}
+  .rest-hd .tipo{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--green);}
+  .rest-hd h3{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;color:var(--ink);margin:3px 0 0;line-height:1.15;}
+  .rest-bd{padding:0 16px 14px;}
+  .rest-bd .desc{font-size:13.5px;line-height:1.55;color:#41544B;margin:0 0 10px;}
+  .rest-meta{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px;}
+  .rest-meta b{color:var(--green-dd);font-weight:700;}
+  .rest-nav{display:flex;flex-wrap:wrap;gap:8px;}
+  .rest-nav a{flex:1;min-width:120px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    text-decoration:none;font-size:12.5px;font-weight:700;padding:9px 12px;border-radius:11px;}
+  .rest-nav a svg{width:15px;height:15px;}
+  .rest-nav a.g{background:#fff;color:var(--green-d);border:1.5px solid var(--mint2);}
+  .rest-nav a.g:hover{border-color:var(--green);}
+  .rest-nav a.w{background:#33CCFF;color:#08303F;}
+
+  /* ===== Envio de documentos (upload) ===== */
+  .up-sec{background:#fff;border-top:1px solid var(--mint2);}
+  .up-inner{max-width:760px;margin:0 auto;padding:30px 18px;display:flex;gap:16px;align-items:center;
+    background:linear-gradient(135deg,var(--green-dd),var(--green-d));border-radius:0;}
+  @media(min-width:800px){ .up-inner{border-radius:18px;margin:24px auto;} }
+  .up-ic{flex-shrink:0;width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.14);
+    display:flex;align-items:center;justify-content:center;font-size:26px;}
+  .up-tx{flex:1;color:#fff;}
+  .up-tx h3{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px;margin:0 0 5px;}
+  .up-tx p{font-size:13.5px;line-height:1.55;color:#D6F1E7;margin:0 0 12px;}
+  .up-tx p b{color:#fff;}
+  .up-btn{display:inline-flex;align-items:center;gap:7px;background:#7FE3BF;color:#0A1C14;
+    text-decoration:none;font-weight:800;font-size:14px;padding:11px 20px;border-radius:30px;transition:.15s;}
+  .up-btn:hover{background:#a6ecd1;}
+
   /* horário de funcionamento do parque */
   .hours{display:flex;align-items:center;gap:10px;margin:0 16px 12px;background:var(--green-dd);color:#fff;
     border-radius:12px;padding:11px 14px;}
@@ -330,6 +370,16 @@
   <div class="tl" id="timeline"><!-- cards via JS --></div>
 </section>
 
+<!-- ===================== RESTAURANTES & DICAS ===================== -->
+<section class="rest-sec" id="rest-sec" style="display:none;">
+  <div class="rest-inner">
+    <span class="cred-tag">Onde comer</span>
+    <h2 class="rest-h2">Restaurantes &amp; Dicas</h2>
+    <p class="rest-p">Uma seleção de lugares para matar a saudade da comida brasileira em Orlando — todos pertinho do hotel, na International Drive.</p>
+    <div class="rest-grid" id="rest-grid"><!-- via JS --></div>
+  </div>
+</section>
+
 <!-- ===================== DOCUMENTOS & INGRESSOS ===================== -->
 <section class="docs-sec" id="docs-sec" style="display:none;">
   <div class="docs-inner">
@@ -338,6 +388,18 @@
     <p class="docs-p">Baixe aqui os ingressos e vouchers da viagem — deixe salvos no celular antes de embarcar.</p>
     <div class="docs-grid" id="docs-grid"><!-- via JS --></div>
     <p class="docs-fine">🔒 Guarde estes arquivos apenas com você — eles contêm dados pessoais e códigos dos seus ingressos.</p>
+  </div>
+</section>
+
+<!-- ===================== ENVIO DE DOCUMENTOS (UPLOAD) ===================== -->
+<section class="up-sec" id="up-sec" style="display:none;">
+  <div class="up-inner">
+    <div class="up-ic">📤</div>
+    <div class="up-tx">
+      <h3>Envie seus documentos</h3>
+      <p>Suba aqui o comprovante do seu <b>seguro viagem</b> e a <b>passagem aérea</b> — assim fica tudo guardado num lugar só, junto com o roteiro.</p>
+      <a class="up-btn" id="up-btn" href="#" target="_blank" rel="noopener">Enviar arquivos →</a>
+    </div>
   </div>
 </section>
 
@@ -384,6 +446,17 @@ const CONFIG = {
     {icon:"🏰", label:"Ingresso Disney — Hollywood Studios", sub:"05/08 · confirmação do grupo (My Disney Experience)", arquivo:"ingressos/disney-hollywood-studios.pdf"},
     {icon:"🐬", label:"SeaWorld + Busch Gardens — EZticket", sub:"2 parques + All-Day Dining · todos os passageiros", arquivo:"ingressos/seaworld-busch-eztickets.pdf"},
     {icon:"✈️", label:"Passagens aéreas — Avianca", sub:"Ida e volta · via Bogotá", arquivo:""}
+  ],
+  // Área de upload do cliente (aéreo + seguro). Cole aqui o link do Google Form (com envio de
+  // arquivo) ou da pasta do Drive com permissão de upload. Vazio => a área fica escondida.
+  uploadURL: "",
+  // Restaurantes & dicas — Maps/Waze gerados a partir de "nav"
+  restaurantes: [
+    {emoji:"🍽️", tipo:"Comida brasileira", nome:"Camila's Restaurant", desc:"Buffet brasileiro tradicional — rodízio de saladas, pratos quentes, carnes e sobremesas. Mata a saudade de casa.", meta:"5458 International Dr · 11h–23h", nav:"Camila's Restaurant, 5458 International Dr, Orlando, FL 32819"},
+    {emoji:"🥖", tipo:"Padaria", nome:"Pão Gostoso Bakery", desc:"Padaria brasileira com <b>pão francês fresquinho</b>, salgados e doces feitos na hora. Perfeita para o café da manhã.", meta:"5472 International Dr · 7h30–21h", nav:"Pao Gostoso Bakery, 5472 International Dr, Orlando, FL 32819"},
+    {emoji:"🍺", tipo:"Chopp & boteco", nome:"Dom Hélio", desc:"Filial do queridinho da <b>Barra da Tijuca</b>, em Celebration — chopp gelado, petiscos e clima de boteco carioca.", meta:"1641 Future Way, Celebration · ~20 min do hotel · 11h30–23h", nav:"Dom Helio, 1641 Future Way, Celebration, FL 34747"},
+    {emoji:"🍻", tipo:"Sports bar", nome:"Miller's Ale House", desc:"Sports bar americano clássico: telões com os jogos, cerveja gelada e porções fartas.", meta:"International Drive · rede", nav:"Miller's Ale House, International Drive, Orlando, FL"},
+    {emoji:"🍀", tipo:"Torcida Flu Orlando", nome:"Lucky Leprechaun", desc:"Pub irlandês na I-Drive e <b>ponto de encontro da torcida Flu Orlando</b> — o lugar para ver os jogos do Fluminense com a galera.", meta:"7032 International Dr · torcida do Fluminense", nav:"Lucky Leprechaun Irish Pub, 7032 International Dr, Orlando, FL 32819"}
   ]
 };
 
@@ -508,6 +581,37 @@ function renderDocs(){
       <span class="darr">↓</span></a>`).join("");
 }
 
+/* ---------- restaurantes & dicas ---------- */
+function renderRestaurantes(){
+  const list = CONFIG.restaurantes || [];
+  const sec = document.getElementById("rest-sec");
+  const grid = document.getElementById("rest-grid");
+  if(!sec || !grid || !list.length){ if(sec) sec.style.display="none"; return; }
+  sec.style.display = "block";
+  grid.innerHTML = list.map(r=>`<div class="rest">
+    <div class="rest-top">
+      <span class="rest-emoji">${r.emoji||"🍽️"}</span>
+      <div class="rest-hd"><span class="tipo">${r.tipo||""}</span><h3>${r.nome}</h3></div>
+    </div>
+    <div class="rest-bd">
+      <p class="desc">${r.desc||""}</p>
+      ${r.meta?`<p class="rest-meta">📍 ${r.meta}</p>`:""}
+      <div class="rest-nav">
+        <a class="g" href="${gmapsURL(r.nav)}" target="_blank" rel="noopener">${SVG_PIN} Maps</a>
+        <a class="w" href="${wazeURL(r.nav)}" target="_blank" rel="noopener">${SVG_WAZE} Waze</a>
+      </div>
+    </div></div>`).join("");
+}
+
+/* ---------- área de upload (aéreo + seguro) ---------- */
+function renderUpload(){
+  const sec = document.getElementById("up-sec");
+  const btn = document.getElementById("up-btn");
+  if(!sec || !btn || !CONFIG.uploadURL){ if(sec) sec.style.display="none"; return; }
+  btn.href = CONFIG.uploadURL;
+  sec.style.display = "block";
+}
+
 /* ---------- render ---------- */
 function render(){
   // hero
@@ -517,6 +621,8 @@ function render(){
     `<span>📅</span><span>De <b>${CONFIG.periodo.ini}</b> a <b>${CONFIG.periodo.fim}</b></span>`;
 
   renderDocs();
+  renderRestaurantes();
+  renderUpload();
 
   const tl = document.getElementById("timeline");
   tl.innerHTML = ROTEIRO.map(d=>{
